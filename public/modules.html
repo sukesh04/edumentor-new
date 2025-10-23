@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIP Modules - EduMentor | VIT Chennai</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduMentor</span>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="modules.html" class="nav-link active">FIP Modules</a></li>
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="resources.html" class="nav-link">Resources</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item auth-buttons">
+                    <a href="login.html" class="nav-link login-btn" id="login-btn">Login</a>
+                    <a href="register.html" class="nav-link register-btn" id="register-btn">Register</a>
+                    <button class="nav-link logout-btn" id="logout-btn" style="display: none;">Logout</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Modules Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Faculty Induction Programme Modules</h1>
+            <p>Six comprehensive modules designed to guide you through your faculty journey at VIT Chennai</p>
+        </div>
+    </section>
+
+    <!-- Modules Grid -->
+    <section class="modules-section">
+        <div class="container">
+            <div class="modules-header">
+                <h2>Learning Modules</h2>
+                <p>Complete all modules to earn your Faculty Induction Certificate</p>
+            </div>
+            
+            <div id="loading-modules" class="loading">
+                <div class="loader"></div>
+                <p>Loading modules...</p>
+            </div>
+            
+            <div id="modules-container" class="modules-grid" style="display: none;"></div>
+            
+            <div id="no-modules" class="empty-state" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>No modules available</h3>
+                <p>Please contact support for assistance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Overview -->
+    <section class="progress-overview" id="progress-section" style="display: none;">
+        <div class="container">
+            <div class="progress-card">
+                <h3>Your Progress</h3>
+                <div class="progress-stats">
+                    <div class="progress-item">
+                        <span class="progress-number" id="completed-count">0</span>
+                        <span class="progress-label">Completed</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-number" id="remaining-count">6</span>
+                        <span class="progress-label">Remaining</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="progress-number" id="progress-percentage">0%</span>
+                        <span class="progress-label">Complete</span>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module Modal -->
+    <div id="module-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title"></h2>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="modal-description"></p>
+                <div class="modal-content-placeholder">
+                    <i class="fas fa-play-circle"></i>
+                    <p>Module content will be loaded here in the full implementation</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="complete-module-btn" class="btn btn-primary">Mark as Completed</button>
+                <button id="start-module-btn" class="btn btn-secondary">Start Module</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EduMentor</h3>
+                    <p>Empowering faculty excellence at VIT Chennai through comprehensive induction programs.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="modules.html">FIP Modules</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <p>Email: fip-support@vit.ac.in</p>
+                    <p>Phone: +91 44 3993 1555</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 VIT Chennai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/modules.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

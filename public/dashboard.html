@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduMentor | VIT Chennai</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduMentor</span>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="modules.html" class="nav-link">FIP Modules</a></li>
+                <li class="nav-item"><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li class="nav-item"><a href="resources.html" class="nav-link">Resources</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item auth-buttons">
+                    <a href="login.html" class="nav-link login-btn" id="login-btn">Login</a>
+                    <a href="register.html" class="nav-link register-btn" id="register-btn">Register</a>
+                    <button class="nav-link logout-btn" id="logout-btn" style="display: none;">Logout</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard">
+        <div class="container">
+            <!-- Loading State -->
+            <div id="dashboard-loading" class="loading">
+                <div class="loader"></div>
+                <p>Loading your dashboard...</p>
+            </div>
+
+            <!-- Not Authenticated State -->
+            <div id="not-authenticated" class="auth-required" style="display: none;">
+                <div class="auth-card">
+                    <i class="fas fa-lock"></i>
+                    <h2>Authentication Required</h2>
+                    <p>Please log in to access your dashboard</p>
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div id="dashboard-content" style="display: none;">
+                <!-- Welcome Section -->
+                <div class="dashboard-header">
+                    <div class="welcome-card">
+                        <h1>Welcome back, <span id="user-name">Faculty Member</span>!</h1>
+                        <p>Track your progress through the Faculty Induction Programme</p>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completed-modules">0</h3>
+                            <p>Modules Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="remaining-modules">6</h3>
+                            <p>Modules Remaining</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completion-percentage">0%</h3>
+                            <p>Overall Progress</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="badges-earned">0</h3>
+                            <p>Badges Earned</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Chart -->
+                <div class="chart-section">
+                    <div class="chart-card">
+                        <h3>Progress Overview</h3>
+                        <div class="chart-container">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reflection Form -->
+                <div class="reflection-section">
+                    <div class="reflection-card">
+                        <h3>Add a Reflection</h3>
+                        <p>Share your thoughts and insights about your learning journey</p>
+                        <form id="reflection-form">
+                            <div class="form-group">
+                                <label for="reflection-module">Select Module:</label>
+                                <select id="reflection-module" required>
+                                    <option value="">Choose a module...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reflection-text">Your Reflection:</label>
+                                <textarea id="reflection-text" rows="4" placeholder="Share your thoughts, insights, or questions about this module..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Reflection</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Reflections -->
+                <div class="reflections-section">
+                    <div class="reflections-card">
+                        <h3>Your Recent Reflections</h3>
+                        <div id="reflections-list" class="reflections-list"></div>
+                        <div id="no-reflections" class="empty-state">
+                            <i class="fas fa-lightbulb"></i>
+                            <p>No reflections yet. Add your first reflection above!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements Section -->
+                <div class="achievements-section">
+                    <div class="achievements-card">
+                        <h3>Your Achievements</h3>
+                        <div id="badges-container" class="badges-grid"></div>
+                        <div id="no-badges" class="empty-state">
+                            <i class="fas fa-medal"></i>
+                            <p>Complete modules to earn achievement badges!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EduMentor</h3>
+                    <p>Empowering faculty excellence at VIT Chennai through comprehensive induction programs.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="modules.html">FIP Modules</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <p>Email: fip-support@vit.ac.in</p>
+                    <p>Phone: +91 44 3993 1555</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 VIT Chennai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

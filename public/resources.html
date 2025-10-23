@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources - EduMentor | VIT Chennai</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduMentor</span>
+            </div>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="modules.html" class="nav-link">FIP Modules</a></li>
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="resources.html" class="nav-link active">Resources</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item auth-buttons">
+                    <a href="login.html" class="nav-link login-btn" id="login-btn">Login</a>
+                    <a href="register.html" class="nav-link register-btn" id="register-btn">Register</a>
+                    <button class="nav-link logout-btn" id="logout-btn" style="display: none;">Logout</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Resources Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Faculty Resources</h1>
+            <p>Essential documents, guides, and tools for your academic journey at VIT Chennai</p>
+        </div>
+    </section>
+
+    <!-- Resources Grid -->
+    <section class="resources-section">
+        <div class="container">
+            <!-- Essential Documents -->
+            <div class="resource-category">
+                <h2>Essential Documents</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Faculty Handbook</h3>
+                            <p>Comprehensive guide covering policies, procedures, and expectations for faculty members.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Faculty Handbook')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Academic Calendar</h3>
+                            <p>Important dates, semester schedules, examination periods, and academic deadlines.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Academic Calendar')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Institutional Policies</h3>
+                            <p>Code of conduct, research guidelines, and institutional governance policies.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Institutional Policies')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Academic Regulations</h3>
+                            <p>Grading system, attendance policies, and academic integrity guidelines.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Academic Regulations')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teaching Resources -->
+            <div class="resource-category">
+                <h2>Teaching Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Teaching Methodologies Guide</h3>
+                            <p>Best practices for effective teaching, assessment strategies, and student engagement.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Teaching Methodologies Guide')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Digital Learning Tools</h3>
+                            <p>Guide to LMS, online assessment tools, and digital classroom management.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Digital Learning Tools')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Assessment Guidelines</h3>
+                            <p>Rubrics, grading standards, and continuous assessment methodologies.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Assessment Guidelines')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Student Mentoring Guide</h3>
+                            <p>Effective strategies for academic and personal mentoring of students.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Student Mentoring Guide')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research Resources -->
+            <div class="resource-category">
+                <h2>Research & Innovation</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Research Guidelines</h3>
+                            <p>Research proposal guidelines, ethical considerations, and publication policies.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Research Guidelines')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Funding Opportunities</h3>
+                            <p>Grant application procedures, funding sources, and research collaboration opportunities.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Funding Opportunities')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Innovation Framework</h3>
+                            <p>Guidelines for patent applications, technology transfer, and entrepreneurship support.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Innovation Framework')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h3>Lab Safety Manual</h3>
+                            <p>Laboratory safety protocols, equipment guidelines, and emergency procedures.</p>
+                            <a href="#" class="resource-link" onclick="showDownloadInfo('Lab Safety Manual')">
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="quick-links">
+                <h2>Quick Links</h2>
+                <div class="links-grid">
+                    <a href="#" class="quick-link" onclick="showExternalLink('VIT Chennai Portal')">
+                        <i class="fas fa-external-link-alt"></i>
+                        VIT Chennai Portal
+                    </a>
+                    <a href="#" class="quick-link" onclick="showExternalLink('Faculty Portal')">
+                        <i class="fas fa-user-circle"></i>
+                        Faculty Portal
+                    </a>
+                    <a href="#" class="quick-link" onclick="showExternalLink('Library Resources')">
+                        <i class="fas fa-book"></i>
+                        Library Resources
+                    </a>
+                    <a href="#" class="quick-link" onclick="showExternalLink('IT Support')">
+                        <i class="fas fa-headset"></i>
+                        IT Support
+                    </a>
+                    <a href="#" class="quick-link" onclick="showExternalLink('HR Portal')">
+                        <i class="fas fa-id-badge"></i>
+                        HR Portal
+                    </a>
+                    <a href="#" class="quick-link" onclick="showExternalLink('Research Portal')">
+                        <i class="fas fa-search"></i>
+                        Research Portal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Info Modal -->
+    <div id="download-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Resource Download</h2>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="download-info">
+                    <i class="fas fa-info-circle"></i>
+                    <h3 id="resource-name">Resource Name</h3>
+                    <p>This resource would be available for download in the full implementation. For now, this serves as a demonstration of the resource access functionality.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EduMentor</h3>
+                    <p>Empowering faculty excellence at VIT Chennai through comprehensive induction programs.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="modules.html">FIP Modules</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <p>Email: fip-support@vit.ac.in</p>
+                    <p>Phone: +91 44 3993 1555</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 VIT Chennai. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/main.js"></script>
+    
+    <script>
+        function showDownloadInfo(resourceName) {
+            document.getElementById('resource-name').textContent = resourceName;
+            document.getElementById('download-modal').style.display = 'flex';
+        }
+
+        function showExternalLink(linkName) {
+            alert(`This would redirect to ${linkName} in the full implementation.`);
+        }
+
+        function closeModal() {
+            document.getElementById('download-modal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('download-modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Close modal with close button
+        document.querySelector('.modal-close').onclick = closeModal;
+    </script>
+</body>
+</html>
